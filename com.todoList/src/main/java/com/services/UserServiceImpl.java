@@ -20,6 +20,8 @@ public class UserServiceImpl implements UserService {
         user.setEmail(registerUserRequest.getEmail());
         user.setPasswordHash(registerUserRequest.getPasswordHash());
 
-        return ;
+        User savedUser = userRepository.save(user)  ;
+
+        return new RegisterUserResponse(savedUser.getId());
     }
 }

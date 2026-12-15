@@ -20,8 +20,17 @@ class UserServiceTest {
 
     @Test
     void testThatICanRegisterOneUser_CountEqualOne() {
-        UserRepository.deleteAll();
-        assertEquals(UserRepository.count(),)
+//        UserRepository.deleteAll();
+//        assertEquals(UserRepository.count(),0);
+//
         RegisterUserRequest registerUserRequest = new RegisterUserRequest();
+        registerUserRequest.setEmail("email@email");
+        registerUserRequest.setFullName("Adebayo Steven");
+        registerUserRequest.setPasswordHash("Adebayo@#$%");
+        assertEquals(userRepository.count(), 1);
     }
+
+
+
+
 }
