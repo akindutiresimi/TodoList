@@ -2,6 +2,7 @@ package com.services;
 
 import com.data.repositories.UserRepository;
 import com.dtos.requests.RegisterUserRequest;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -12,25 +13,62 @@ import static org.junit.jupiter.api.Assertions.*;
 class UserServiceTest {
 
     @Autowired
-    private UserService userService;
+    private UserRepository userRepository;
 
     @Autowired
-    private UserRepository userRepository;
+    private UserService userService;
+
+    @BeforeEach
+    void setUp() {
+        userRepository.deleteAll();
+    }
 
 
     @Test
     void testThatICanRegisterOneUser_CountEqualOne() {
-//        UserRepository.deleteAll();
-//        assertEquals(UserRepository.count(),0);
-//
+
+        assertEquals(0, userRepository.count());
+
         RegisterUserRequest registerUserRequest = new RegisterUserRequest();
         registerUserRequest.setEmail("email@email");
         registerUserRequest.setFullName("Adebayo Steven");
         registerUserRequest.setPasswordHash("Adebayo@#$%");
-        assertEquals(userRepository.count(), 1);
+        userService.registerUser(registerUserRequest);
+        assertEquals(1, userRepository.count());
     }
 
 
+    @Test
+    void testThatICanRegisterAnotherUser_CountAddOneMore() {
+
+        assertEquals(0, userRepository.count());
+
+        RegisterUserRequest registerUserRequest = new RegisterUserRequest();
+        registerUserRequest.setEmail("emailstay@email");
+        registerUserRequest.setFullName("Adeba Stay");
+        registerUserRequest.setPasswordHash("Adeba1234");
+        userService.registerUser(registerUserRequest);
+
+        registerUserRequest.setEmail("email@email");
+        registerUserRequest.setFullName("Adebayo Steven");
+        registerUserRequest.setPasswordHash("Adebayo@#$%");
+        userService.registerUser(registerUserRequest);
+        assertEquals(2, userRepository.count());
+    }
 
 
+    @Test
+    void testThatICannotRegisterSameEmailTwice_CountStaysOne() {
+
+        assertEquals(0, userRepository.count());
+
+        RegisterUserRequest registerUserRequest = new RegisterUserRequest();
+        registerUserRequest.setEmail("email@email");
+        registerUserRequest.setFullName("Adebayo Steven");
+        registerUserRequest.setPasswordHash("Adebayo@#$%");
+        userService.registerUser(registerUserRequest);
+
+        assertThrows(RuntimeException.class, () -> userService.registerUser(registerUserRequest));
+        assertEquals(1, userRepository.count());
+    }
 }

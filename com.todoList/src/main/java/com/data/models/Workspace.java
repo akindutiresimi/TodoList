@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 public class Workspace {
 
     @Id
-    private Long id;
+    private String id;
     private String name;
     private String description;
     private LocalDateTime createdAt;

@@ -7,6 +7,9 @@ import com.dtos.responses.RegisterUserResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import static com.utils.UserMappers.map;
+import static com.utils.UserMappers.mapRegistered;
+
 @Service
 public class UserServiceImpl implements UserService {
 
@@ -15,13 +18,11 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public RegisterUserResponse registerUser(RegisterUserRequest registerUserRequest) {
-        User user = new User();
-        user.setFullName(registerUserRequest.getFullName());
-        user.setEmail(registerUserRequest.getEmail());
-        user.setPasswordHash(registerUserRequest.getPasswordHash());
+        User newUser = map(registerUserRequest);
 
-        User savedUser = userRepository.save(user)  ;
+        User savedUser = userRepository.save(newUser);
 
-        return new RegisterUserResponse(savedUser.getId());
+        return mapRegistered(savedUser);
     }
+
 }

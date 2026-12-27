@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @Document
 public class Card {
     @Id
-    private Long id;
+    private String id;
     private String title;
     private String description;
     private String status;

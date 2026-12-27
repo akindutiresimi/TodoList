@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 public class User {
 
     @Id
-    private Long id;
+    private String id;
     private String fullName;
     private String email;
     private String passwordHash;
